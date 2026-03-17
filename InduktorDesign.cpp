@@ -1,25 +1,49 @@
-#include "pch.h"
-#include "InduktorDesign.h"
+#pragma once
 
-CInduktorDesign::CInduktorDesign(CController* _pCtr)
-	: CCtrDesign()
-{
-	pCtr = _pCtr;
-}
+#ifndef VC_EXTRALEAN
+#define VC_EXTRALEAN            // Selten verwendete Komponenten aus Windows-Headern ausschließen
+#endif
 
-CInduktorDesign::~CInduktorDesign()
-{}
+#include "targetver.h"
 
-void CInduktorDesign::draw(CDC* _pDC) {
-	CPen pen(PS_SOLID, 1, pCtr->getLineCol());
-	_pDC->SelectObject(&pen);
-	CPoint act = pCtr->getAct();
-	int hotWidth = pCtr->getHotWidth();
-	int hotHeight = pCtr->getHotHeight();
-	CBrush black(RGB(0, 0, 0));
-	_pDC->SelectObject(black);
-	_pDC->Rectangle(pCtr->getOrg().x, pCtr->getOrg().y - hotHeight / 2, act.x, pCtr->getOrg().y + hotHeight / 2);
-	CBrush red(RGB(255, 0, 0));
-	_pDC->SelectObject(red);
-	_pDC->Rectangle(act.x - hotWidth / 2, act.y - hotHeight / 2, act.x + hotWidth / 2, act.y + hotHeight / 2);
-}
+#define _ATL_CSTRING_EXPLICIT_CONSTRUCTORS      // Einige CString-Konstruktoren sind explizit.
+
+// Deaktiviert das Ausblenden einiger häufiger und oft ignorierter Warnungen durch MFC
+#define _AFX_ALL_WARNINGS
+
+#include <afxwin.h>         // MFC-Kern- und -Standardkomponenten
+#include <afxext.h>         // MFC-Erweiterungen
+
+
+#include <afxdisp.h>        // MFC-Automatisierungsklassen
+
+
+
+#ifndef _AFX_NO_OLE_SUPPORT
+#include <afxdtctl.h>           // MFC-Unterstützung für allgemeine Steuerelemente von Internet Explorer 4
+#endif
+#ifndef _AFX_NO_AFXCMN_SUPPORT
+#include <afxcmn.h>             // MFC-Unterstützung für allgemeine Windows-Steuerelemente
+#endif // _AFX_NO_AFXCMN_SUPPORT
+
+#include <afxcontrolbars.h>     // MFC-Unterstützung für Menübänder und Steuerleisten
+
+
+
+
+
+
+
+
+
+#ifdef _UNICODE
+#if defined _M_IX86
+#pragma comment(linker,"/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='x86' publicKeyToken='6595b64144ccf1df' language='*'\"")
+#elif defined _M_X64
+#pragma comment(linker,"/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='amd64' publicKeyToken='6595b64144ccf1df' language='*'\"")
+#else
+#pragma comment(linker,"/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'\"")
+#endif
+#endif
+
+

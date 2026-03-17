@@ -1,21 +1,48 @@
 #include "pch.h"
-#include "SquareDesign.h"
+#include "SchaltfrequenzDesign.h"
 
-CSquareDesign::CSquareDesign(CController* _pCtr)
-	: CCtrDesign()
+CSchaltfrequenzDesign::CSchaltfrequenzDesign(CController* _pCtr)
+    : CCtrDesign()
 {
-	pCtr = _pCtr;
+    pCtr = _pCtr;
+    //pCtr->setOffsetY(0);
 }
 
-CSquareDesign::~CSquareDesign()
-{}
+CSchaltfrequenzDesign::~CSchaltfrequenzDesign()
+{
+}
 
-void CSquareDesign::draw(CDC* _pDC) {
-	CPen pen(1, 7, pCtr->getLineCol());
-	_pDC->SelectObject(&pen);
-	CPoint act = pCtr->getAct();
-	int hotWidth = pCtr->getHotWidth();
-	int hotHeight = pCtr->getHotHeight();
-	_pDC->Rectangle(act.x - hotWidth / 2, act.y - hotHeight / 2, act.x + hotWidth / 2, act.y + hotHeight / 2);
+void CSchaltfrequenzDesign::draw(CDC* dc)
+{
 
+    if (!dc || !pCtr) return;
+
+    const CPoint org = pCtr->getOrg();
+    const CPoint act = pCtr->getAct();
+
+    //const bool isVertical = (abs(act.y - org.y) > abs(act.x - org.x));
+
+   // CPen penBleu(PS_SOLID, 2, RGB(0, 0, 255));
+   // dc->SelectObject(&penBleu);
+    dc->SetBkMode(TRANSPARENT);
+
+
+    const int bodyW = 10; // Feste Körperbreite
+    //const int xC = org.x;
+
+
+    //dc->MoveTo(60, act.y);
+    //dc->LineTo(560, act.y);
+
+    CPen penRed(PS_SOLID, 2, (RGB(255, 0, 0)));
+    dc->SelectObject(&penRed);
+
+    CBrush red(RGB(255, 0, 0));
+    dc->SelectObject(&red);
+    //dc->Rectangle(xC - bodyW / 2, act.y - bodyW / 2, xC + bodyW / 2, act.y + bodyW / 2);
+    dc->Rectangle(act.x - bodyW / 2, act.y - bodyW / 2, act.x + bodyW / 2, act.y + bodyW / 2);
+
+
+
+    
 }

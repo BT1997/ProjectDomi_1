@@ -1,33 +1,31 @@
-#include "pch.h"
-#include "AbstractView.h"
-#include <sstream>   // ostringstream
-#include <cmath>     // floor
-#include <string>    
+#pragma once
+#pragma once
+// hier entstünde ein Zirkularverweis; daher MUSS dieser durch die Angabe "class CAbstractView;" unterbrochen werden.
+// Damit bring mant zum Ausdruck, dass CAbstractView eine Klasse ist
+// #include "AbstractView.h"
+class CAbstractView;
+class CController;
+class CModell;
+#include "Daten.h"
+#include "vector"
 
+class CAbstractModel {
+protected:
+	vector <CAbstractView*> viewListe;
+	vector <CController*> controllerListe;
+public:
+	CAbstractModel();
+	virtual ~CAbstractModel();
+	void addView(CAbstractView* _pV);
+	void notifyViews(CDC* pDC);
+	void notifyCtr(CDC* pDC);
+	virtual void calcModel(CDC* pDC);
+	void addCtr(CController* _pM);
+	void removeCtr(CController* _pC);
 
-CAbstractView::CAbstractView(CAbstractModel * _pM) 
-	:pModel(_pM) 
-{
-	pModel->addView(this);
-}
+	bool controllerCheck(CPoint _pos);
+	CController* getCtrPtr(CPoint _pos);
 
-CAbstractView::~CAbstractView()
-{}
-
-/*void CAbstractView::varAusgabe(CDC* _pDC, double _val, int _posX, int _posY) {
-	ostringstream text;									// stream für die Umwandlung in einen string 
-	text << floor(_val * 100 + 0.5) / 100 << "    ";	// Umwandeln von _val in einen string 
-	_pDC->TextOutA(_posX, _posY, text.str().c_str());	// Ausgabe auf den Dialog
-}
-*/
-void CAbstractView::varAusgabe(CDC* _pDC, double _val, int _posX, int _posY)
-{
-	if (!_pDC) return;
-
-	std::ostringstream text;
-	text << (std::floor(_val * 100.0 + 0.5) / 100.0) << "    ";
-
-	CString s(text.str().c_str());
-	_pDC->TextOut(_posX, _posY, s);
-}
+	virtual CDaten* getDaten(void) = 0;
+};
 

@@ -1,20 +1,5 @@
-// pch.h: Dies ist eine vorkompilierte Headerdatei.
-// Die unten aufgeführten Dateien werden nur einmal kompiliert, um die Buildleistung für zukünftige Builds zu verbessern.
-// Dies wirkt sich auch auf die IntelliSense-Leistung aus, Codevervollständigung und viele Features zum Durchsuchen von Code eingeschlossen.
-// Die hier aufgeführten Dateien werden jedoch ALLE neu kompiliert, wenn mindestens eine davon zwischen den Builds aktualisiert wird.
-// Fügen Sie hier keine Dateien hinzu, die häufig aktualisiert werden sollen, da sich so der Leistungsvorteil ins Gegenteil verkehrt.
+// pch.cpp: Quelldatei, die dem vorkompilierten Header entspricht
 
-#ifndef PCH_H
-#define PCH_H
+#include "pch.h"
 
-// Fügen Sie hier Header hinzu, die vorkompiliert werden sollen.
-#include "framework.h"
-#include <string>
-#include <sstream>
-#include <cmath>   // mieux que <math.h>
-#include <vector>
-
-// (Optionnel) si tu veux le même comportement que pilot
-using namespace std;
-
-#endif //PCH_H
+// Bei der Verwendung vorkompilierter Header ist diese Quelldatei für eine erfolgreiche Kompilierung erforderlich.

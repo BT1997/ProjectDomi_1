@@ -1,49 +1,49 @@
 #pragma once
+//#include "Model.h"
 
-#ifndef VC_EXTRALEAN
-#define VC_EXTRALEAN            // Selten verwendete Komponenten aus Windows-Headern ausschließen
-#endif
+using namespace std;
 
-#include "targetver.h"
+#include <string>      
+#include <afxwin.h>
 
-#define _ATL_CSTRING_EXPLICIT_CONSTRUCTORS      // Einige CString-Konstruktoren sind explizit.
-
-// Deaktiviert das Ausblenden einiger häufiger und oft ignorierter Warnungen durch MFC
-#define _AFX_ALL_WARNINGS
-
-#include <afxwin.h>         // MFC-Kern- und -Standardkomponenten
-#include <afxext.h>         // MFC-Erweiterungen
-
-
-#include <afxdisp.h>        // MFC-Automatisierungsklassen
-
-
-
-#ifndef _AFX_NO_OLE_SUPPORT
-#include <afxdtctl.h>           // MFC-Unterstützung für allgemeine Steuerelemente von Internet Explorer 4
-#endif
-#ifndef _AFX_NO_AFXCMN_SUPPORT
-#include <afxcmn.h>             // MFC-Unterstützung für allgemeine Windows-Steuerelemente
-#endif // _AFX_NO_AFXCMN_SUPPORT
-
-#include <afxcontrolbars.h>     // MFC-Unterstützung für Menübänder und Steuerleisten
-
-
-
-
-
-
-
-
-
-#ifdef _UNICODE
-#if defined _M_IX86
-#pragma comment(linker,"/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='x86' publicKeyToken='6595b64144ccf1df' language='*'\"")
-#elif defined _M_X64
-#pragma comment(linker,"/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='amd64' publicKeyToken='6595b64144ccf1df' language='*'\"")
-#else
-#pragma comment(linker,"/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'\"")
-#endif
-#endif
+class CDaten {
+protected:
+	double* ptrXVal;
+	double* ptrYVal;
+	int length;
+	string name;
+	bool pointView;
+	int lineStyle;
+	int lineWidth;
+	COLORREF lineCol;
+public:
+	CDaten& getModel();
+	void setDataValueY(double _value, int _index);
+	void setDataValueX(double _value, int _index);
+	int getLength(void)const;
+	void setPointView(void);
+	bool getPointView(void);
+	void setName(string _name);
+	string getName(void)const;
+	double* getXData(void);
+	double* getYData(void);
+	CDaten(void);
+	CDaten(const CDaten& CD);
+	CDaten(int _width, int _style, string _name, bool _pointView, int _length);
+	double getMinX(void)const;
+	double getMaxX(void)const;
+	double getMinY(void)const;
+	double getMaxY(void)const;
+	double getMeanY(void)const;
+	int getLineWidth()const;
+	int getLineStyle() const;
+	void setLineWidth(int _width);
+	void setLineStyle(int _style);
+	~CDaten(void);
+	double Round(double Zahl, int Stellen);
+	void setYDataValueFromTo(int start, int end, double val);
+	COLORREF getLineCol(void) const;
+	void setLineCol(COLORREF _col);
+};
 
 

@@ -1,14 +1,11 @@
-#include "pch.h"
-#include "CtrTyp.h"
+#pragma once
+#include "Controller.h"
+class CCtrDesign {
+protected:
+	CController* pCtr;
+public:
+	CCtrDesign();
+	~CCtrDesign();
+	virtual void draw(CDC* _pDC) = 0;
+};
 
-CCtrTyp::CCtrTyp(CController* _pCtr)
-: pCtr(_pCtr)
-{}
-
-CCtrTyp::~CCtrTyp()
-{}
-
-
-void CCtrTyp::init(void) {
-	pCtr->setActPointX((int)((pCtr->getPCO()->getActualVal() - pCtr->getPCO()->getMinVal())* (pCtr->getMaxPx() - pCtr->getMinPx()) / (pCtr->getPCO()->getMaxVal() - pCtr->getPCO()->getMinVal())) + (pCtr->getOrg().x + pCtr->getMinPx()));
-}

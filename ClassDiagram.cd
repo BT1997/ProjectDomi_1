@@ -1,0 +1,10 @@
+#pragma once
+#include "CtrDesign.h"
+
+class CCapacitorPilotDesign : public CCtrDesign
+{
+public:
+    CCapacitorPilotDesign(CController* _pCtr);
+    ~CCapacitorPilotDesign();
+    void draw(CDC* _pDC) override;
+};

@@ -1,9 +1,8 @@
 #pragma once
 #include "CtrDesign.h"
-class CSquareDesign : public CCtrDesign {
+class CSchaltfrequenzDesign : public CCtrDesign {
 public:
-	CSquareDesign(CController* _pCtr);
-	~CSquareDesign();
-	void draw(CDC* pDC);
+	CSchaltfrequenzDesign(CController* _pCtr);
+	~CSchaltfrequenzDesign();
+	void draw(CDC* _pDC);
 };
-

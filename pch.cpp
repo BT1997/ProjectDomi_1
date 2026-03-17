@@ -1,5 +1,10 @@
-// pch.cpp: Quelldatei, die dem vorkompilierten Header entspricht
+#pragma once
+#include "CtrDesign.h"
+class CLast_WiderstandDesign : public CCtrDesign {
+public:
+	CLast_WiderstandDesign(CController* _pCtr);
+	~CLast_WiderstandDesign();
+	void draw(CDC* _pDC);
+};
 
-#include "pch.h"
 
-// Bei der Verwendung vorkompilierter Header ist diese Quelldatei für eine erfolgreiche Kompilierung erforderlich.
